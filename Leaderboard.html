@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <style>
+        .leaderboard {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .player img {
+            border-radius: 50%;
+        }
+        .player .username {
+            font-weight: bold;
+        }
+        .player .Title, .player .Ratings, .player .country {
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Leaderboard</h2>
+    <div class="leaderboard"></div>
+
+    <!-- ...existing code... -->
+<script>
+    fetch('https://api.chess.com/pub/leaderboards')
+        .then(response => response.json())
+        .then(data => {
+            const leaderboardDiv = document.querySelector('.leaderboard');
+            leaderboardDiv.innerHTML = ''; // Clear existing content
+
+            // Show top 10 daily leaderboard users
+            data.daily.slice(0, 10).forEach(player => {
+                fetch(`https://api.chess.com/pub/player/${player.username}`)
+                    .then(res => res.json())
+                    .then(profile => {
+                        const playerDiv = document.createElement('div');
+                        playerDiv.classList.add('player');
+
+                        // Avatar
+                        const avatarImg = document.createElement('img');
+                        avatarImg.src = profile.avatar || 'https://www.chess.com/bundles/web/images/user-image.007dad08.svg';
+                        avatarImg.alt = 'Avatar';
+                        avatarImg.width = 40;
+                        avatarImg.height = 40;
+
+                        // Username
+                        const usernameSpan = document.createElement('span');
+                        usernameSpan.classList.add('username');
+                        usernameSpan.innerText = profile.username;
+
+                        // Title
+                        const titleSpan = document.createElement('span');
+                        titleSpan.classList.add('Title');
+                        titleSpan.innerText = player.title || 'N/A';
+
+                        // Rating
+                        const ratingsSpan = document.createElement('span');
+                        ratingsSpan.classList.add('Ratings');
+                        ratingsSpan.innerText = player.score;
+
+                        // Country
+                        const countrySpan = document.createElement('span');
+                        countrySpan.classList.add('country');
+                        countrySpan.innerText = profile.country ? profile.country.split('/').pop().toUpperCase() : 'N/A';
+
+                        playerDiv.appendChild(avatarImg);
+                        playerDiv.appendChild(usernameSpan);
+                        playerDiv.appendChild(titleSpan);
+                        playerDiv.appendChild(ratingsSpan);
+                        playerDiv.appendChild(countrySpan);
+
+                        leaderboardDiv.appendChild(playerDiv);
+                    });
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching leaderboard data:', error);
+        });
+</script>
+<!-- ...existing code... -->
+       
+
+    
+</body>
+</html>

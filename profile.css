@@ -1,0 +1,18 @@
+*{
+    background-color: whitesmoke;
+}
+
+h2{
+    color: palevioletred;
+    font-size: 43px;
+    text-align: center;
+}
+label{
+    font-size: 23px;
+    color: palevioletred;
+}
+
+input{
+    margin: 43px;
+}
+
